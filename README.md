@@ -2,6 +2,10 @@
 
 InsightPulse turns customer interview recordings into evidence-backed product insights. It transcribes interviews, groups feedback into themes, links findings to moments in the recording, and can generate an on-demand AI suggestion grounded in that interview.
 
+## Live demo
+
+[Try InsightPulse](https://insightpulse-ai-six.vercel.app/) — the landing page includes a 30-second animated product demo.
+
 ## What it does
 
 - Accepts audio and video interview recordings.
