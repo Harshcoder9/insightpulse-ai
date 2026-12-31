@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  font-size: 17px;
+  color: #25241f;
+  background: #f3eee4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --paper: #f3eee4;
+  --ink: #25241f;
+  --muted: #77736a;
+  --line: #ded8cc;
+  --accent: #cf694b;
+  --card: #fbf9f4;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: var(--paper); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.site { max-width: 1240px; margin: 0 auto; padding: 0 54px; }
+.site nav { height: 88px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+.landing-brand { display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; }
+.landing-brand img { display: block; width: 174px; height: 58px; object-fit: contain; }
+
+.site .hero { position: relative; padding: 100px 0 77px; }
+.hero-kicker { display: flex; align-items: center; gap: 9px; margin: 0 0 22px; color: #8a6556; font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+.hero-kicker span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.site h1 { max-width: 850px; margin: 0; font: 500 clamp(58px, 8vw, 104px)/.98 "Playfair Display", Georgia, serif; letter-spacing: -.065em; }
+.site .hero > p:not(.hero-kicker) { max-width: 620px; margin: 24px 0 28px; color: #68645c; font-size: clamp(18px, 2vw, 22px); line-height: 1.65; }
+.site .cta { display: inline-flex; align-items: center; gap: 15px; padding: 15px 21px; border-radius: 100px; background: var(--ink); color: #fffaf2; text-decoration: none; font-size: 14px; font-weight: 600; transition: background .18s, transform .18s; }
+.site .cta:hover { transform: translateY(-2px); background: var(--accent); }
+.site .cta span { font-size: 16px; }
+
+.site .demo { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: 42px; overflow: hidden; padding: 34px; border: 1px solid var(--line); border-radius: 15px; background: #eae3d6; }
+.site .demo::after { position: absolute; right: -48px; bottom: -95px; width: 240px; height: 180px; border: 1px solid #d6b8a4; border-radius: 50%; content: ""; transform: rotate(-25deg); pointer-events: none; }
+
+.site .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding: 72px 0; counter-reset: steps; }
+.site .steps > div { padding-top: 18px; border-top: 1px solid var(--line); }
+.step-number { display: inline-block; margin-bottom: 23px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.site .steps h2 { margin: 0 0 8px; font: 500 26px "Playfair Display", Georgia, serif; }
+.site .steps p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.site footer { padding: 23px 0 40px; border-top: 1px solid var(--line); color: #8a8479; font-size: 13px; line-height: 1.7; }
+
+@media (max-width: 720px) {
+  .site { padding: 0 21px; }
+  .site nav { height: 72px; }
+  .site .hero { padding: 73px 0 47px; }
+  .site h1 { font-size: clamp(53px, 13vw, 78px); }
+  .site .demo, .site .steps { grid-template-columns: 1fr; }
+  .site .demo { gap: 19px; padding: 19px; }
+  .site .result { margin: 0 0 4px; }
+  .site .steps { gap: 25px; padding: 49px 0; }
+  .site .steps > div { padding-top: 14px; }
+  .step-number { margin-bottom: 12px; }
+}
+@media (max-width: 400px) {
+  .landing-brand img { width: 142px; height: 47px; }
+}
