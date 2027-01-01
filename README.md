@@ -105,6 +105,15 @@ npm run dev
 
 Open the Vite URL printed in the terminal (normally `http://localhost:5173`). Vite proxies `/api` requests to the backend on port 8000.
 
+### Connect a deployed frontend and backend
+
+For a Vercel frontend and a separately hosted FastAPI backend, configure:
+
+- `VITE_API_BASE_URL` in Vercel as the backend origin, for example `https://your-api.onrender.com`.
+- `FRONTEND_ORIGIN` on the backend host as the Vercel origin, for example `https://your-app.vercel.app` (no path).
+
+Redeploy both services after setting these values. In local development, leave `VITE_API_BASE_URL` unset to use Vite's `/api` proxy.
+
 ## Using the app
 
 1. Open the dashboard and enter a workspace/company ID and interview ID.

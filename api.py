@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 import mimetypes
+import os
 import shutil
 import uuid
 from pathlib import Path
@@ -10,6 +11,7 @@ from dotenv import load_dotenv
 load_dotenv()  # baaki imports se pehle
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
 from main import run_pipeline
@@ -32,6 +34,15 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(lifespan=lifespan)
+frontend_origin = os.getenv("FRONTEND_ORIGIN")
+if frontend_origin:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[frontend_origin.rstrip("/")],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
 UPLOADS = Path("downloads")
 UPLOADS.mkdir(exist_ok=True)
 

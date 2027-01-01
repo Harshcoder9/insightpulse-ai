@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+
 const CATEGORIES = {
   pain_point: { label: "Pain points", color: "#e5484d" },
   feature_request: { label: "Feature requests", color: "#f0a000" },
@@ -8,8 +10,12 @@ const CATEGORIES = {
   positive_feedback: { label: "Positives", color: "#12a594" },
 };
 
+function apiUrl(path) {
+  return `${API_BASE_URL}${path}`;
+}
+
 async function api(url, options) {
-  const res = await fetch(url, options);
+  const res = await fetch(apiUrl(url), options);
   if (!res.ok) throw new Error((await res.text()) || res.status);
   return res.json();
 }
@@ -59,7 +65,10 @@ export default function App() {
       mediaRef.current.load();
     }
     api(`/api/insights/${encodeURIComponent(company)}`)
-      .then((data) => !stale && setRows(data))
+      .then((data) => !stale && setRows(data.map((row) => ({
+        ...row,
+        recording_url: row.recording_url ? apiUrl(row.recording_url) : null,
+      }))))
       .catch((e) => !stale && setStatus(`Could not load insights: ${e.message}`));
     return () => { stale = true; };
   }, [company, version]);
