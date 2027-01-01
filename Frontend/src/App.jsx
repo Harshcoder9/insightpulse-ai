@@ -42,7 +42,7 @@ export default function App() {
         setCompanies(list);
         setCompany((c) => c || list[0] || "");
       })
-      .catch((e) => setStatus(`Data load nahi hua: ${e.message}`));
+      .catch((e) => setStatus(`Could not load workspaces: ${e.message}`));
   }, [version]);
 
   useEffect(() => {
@@ -60,7 +60,7 @@ export default function App() {
     }
     api(`/api/insights/${encodeURIComponent(company)}`)
       .then((data) => !stale && setRows(data))
-      .catch((e) => !stale && setStatus(`Insights load nahi hue: ${e.message}`));
+      .catch((e) => !stale && setStatus(`Could not load insights: ${e.message}`));
     return () => { stale = true; };
   }, [company, version]);
 
@@ -69,15 +69,15 @@ export default function App() {
     const form = event.target;
     const data = new FormData(form);
     setBusy(true);
-    setStatus("Process ho raha hai, kuch minute lag sakte hain...");
+    setStatus("Processing... This may take a few minutes.");
     try {
       const { count } = await api("/api/process", { method: "POST", body: data });
-      setStatus(`${count} insights save hue.`);
+      setStatus(`${count} insights saved.`);
       setCompany(data.get("company_id"));
       setVersion((v) => v + 1);
       form.reset();
     } catch (e) {
-      setStatus(`Process fail hua: ${e.message}`);
+      setStatus(`Processing failed: ${e.message}`);
     }
     setBusy(false);
   }
@@ -303,7 +303,7 @@ export default function App() {
           </div>
           <span className="result-count">{shown.length} {shown.length === 1 ? "insight" : "insights"}</span>
         </div>
-        {shown.length === 0 && <p className="empty-state">Yahan koi insight nahi hai.</p>}
+        {shown.length === 0 && <p className="empty-state">No insights found.</p>}
         <ul>
           {shown.map((r) => (
             <li key={r.id} style={{ "--c": CATEGORIES[r.category]?.color }}>
