@@ -18,14 +18,14 @@ InsightPulse turns customer interview recordings into evidence-backed product in
 
 ## Stack
 
-| Area | Technology |
-| --- | --- |
-| Frontend | React 19, Vite 8 |
-| API | FastAPI, Uvicorn |
-| Database | PostgreSQL |
-| Transcription | Whisper or Sarvam |
-| LLM and embeddings | Ollama (`llama3.2:3b`, `nomic-embed-text`) |
-| Transcript retrieval | ChromaDB |
+| Area                 | Technology                                 |
+| -------------------- | ------------------------------------------ |
+| Frontend             | React 19, Vite 8                           |
+| API                  | FastAPI, Uvicorn                           |
+| Database             | PostgreSQL                                 |
+| Transcription        | Whisper or Sarvam                          |
+| LLM and embeddings   | Ollama (`llama3.2:3b`, `nomic-embed-text`) |
+| Transcript retrieval | ChromaDB                                   |
 
 ## Prerequisites
 
@@ -122,14 +122,14 @@ Follow the prompts for the source, language, workspace ID, and interview ID.
 
 ## API routes
 
-| Method | Route | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/companies` | List workspaces |
-| `GET` | `/api/insights/{company_id}` | List insights for a workspace |
-| `POST` | `/api/process` | Upload and analyze a recording |
-| `POST` | `/api/insights/{insight_id}/recommendation` | Generate or retrieve a cached suggestion |
-| `GET` | `/api/recording?company_id=…&interview_id=…` | Stream a saved recording |
-| `DELETE` | `/api/companies/{company_id}` | Delete a workspace's interview and insight records |
+| Method   | Route                                        | Purpose                                            |
+| -------- | -------------------------------------------- | -------------------------------------------------- |
+| `GET`    | `/api/companies`                             | List workspaces                                    |
+| `GET`    | `/api/insights/{company_id}`                 | List insights for a workspace                      |
+| `POST`   | `/api/process`                               | Upload and analyze a recording                     |
+| `POST`   | `/api/insights/{insight_id}/recommendation`  | Generate or retrieve a cached suggestion           |
+| `GET`    | `/api/recording?company_id=…&interview_id=…` | Stream a saved recording                           |
+| `DELETE` | `/api/companies/{company_id}`                | Delete a workspace's interview and insight records |
 
 Deleting a workspace removes its database records but intentionally keeps uploaded recordings in `downloads/`.
 

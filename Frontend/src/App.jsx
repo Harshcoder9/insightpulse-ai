@@ -339,7 +339,7 @@ export default function App() {
                   ) : (
                     <>
                       <p>{r.recommendation || "No suggestion is available yet."}</p>
-                      <small>AI-generated from this interview. Review before acting.</small>
+                      <small>These are AI-generated suggestions from this recording. Review before acting.</small>
                     </>
                   )}
                 </div>
